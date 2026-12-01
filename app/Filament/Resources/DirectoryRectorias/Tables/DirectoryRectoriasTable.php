@@ -2,42 +2,43 @@
 
 namespace App\Filament\Resources\DirectoryRectorias\Tables;
 
+use App\Filament\Support\Eliminacion;
 use App\Models\DirectoryRectoria;
 use Filament\Actions\BulkActionGroup;
-use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
+use Filament\Support\Enums\FontWeight;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Filament\Tables\Columns\ImageColumn;
-use App\Filament\Support\Eliminacion;
-use Filament\Support\Enums\FontWeight;
 
 class DirectoryRectoriasTable
 {
     public static function configure(Table $table): Table
     {
         return $table
-            
             ->columns([
                 ImageColumn::make('photo_path')
                     ->label('Foto')
                     ->disk('public')
                     ->circular(),
 
-                TextColumn::make('full_name')
-                    ->label('Nombre')
+                TextColumn::make('unidad')
+                    ->label('Dependencia')
                     ->weight(FontWeight::Medium)
-                    ->tooltip(fn($record) => $record->full_name)
-                    ->description(fn($record) => $record->cargo)
-                    ->searchable(['full_name', 'cargo'])
+                    ->description(fn ($record) => $record->full_name)
+                    ->searchable(['unidad', 'full_name', 'cargo'])
                     ->sortable(),
 
-                TextColumn::make('area')
-                    ->label('Área')
-                    ->searchable(),
+                TextColumn::make('cargo')
+                    ->label('Puesto'),
+
+                TextColumn::make('parent.unidad')
+                    ->label('Depende de')
+                    ->placeholder('—'),
             ])
 
-            ->defaultSort('full_name')        
+            ->defaultSort('unidad')
+
             ->filters([
                 Eliminacion::filtroPapelera(DirectoryRectoria::class),
             ])
@@ -50,7 +51,6 @@ class DirectoryRectoriasTable
                 BulkActionGroup::make([
                     Eliminacion::eliminarVarios(),
                     RestoreBulkAction::make(),
-                    ForceDeleteBulkAction::make(),
                 ]),
             ]);
     }

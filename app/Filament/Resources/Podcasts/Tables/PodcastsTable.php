@@ -7,7 +7,6 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 use  Filament\Tables\Filters\SelectFilter;
 use App\Filament\Support\Eliminacion;
@@ -39,16 +38,13 @@ class PodcastsTable
                     ->sortable(),
             ])
             ->defaultSort('published_at', 'desc')
+            
             ->filters([
                 SelectFilter::make('status')
                     ->label('Estado')
                     ->options(Podcast::STATUS_LABELS),
-            ])
 
-
-            ->filters([
                 Eliminacion::filtroPapelera(Podcast::class),
-                TrashedFilter::make(),
             ])
 
             ->recordActions([

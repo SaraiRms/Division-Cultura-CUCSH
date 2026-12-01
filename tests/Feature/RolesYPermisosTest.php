@@ -50,19 +50,20 @@ class RolesYPermisosTest extends TestCase
         }
     }
 
-    public function test_restaurar_y_eliminar_definitivamente_es_de_los_administradores(): void
+    public function test_restaurar_es_de_los_administradores_y_nadie_elimina_definitivamente(): void
     {
         $noticia = $this->noticia();
+
         foreach (['administrador_tecnico', 'administrador'] as $rol) {
-            $this->assertTrue($this->usuario('administrador_tecnico')->can('forceDelete', $noticia));
-            $this->assertTrue($this->usuario('administrador')->can('restore', $noticia));
-            $this->assertFalse($this->usuario('administrador')->can('forceDelete', $noticia));
+            $this->assertTrue($this->usuario($rol)->can('restore', $noticia), $rol);
+        }
+
+        foreach (['administrador_tecnico', 'administrador', 'responsable_institucional', 'editor', 'auxiliar_academico'] as $rol) {
+            $this->assertFalse($this->usuario($rol)->can('forceDelete', $noticia), $rol);
         }
 
         foreach (['responsable_institucional', 'editor', 'auxiliar_academico'] as $rol) {
-            $usuario = $this->usuario($rol);
-            $this->assertFalse($usuario->can('restore', $noticia), $rol);
-            $this->assertFalse($usuario->can('forceDelete', $noticia), $rol);
+            $this->assertFalse($this->usuario($rol)->can('restore', $noticia), $rol);
         }
     }
 
@@ -132,20 +133,6 @@ class RolesYPermisosTest extends TestCase
         $this->assertFalse($this->usuario('auxiliar_academico')->can('delete', $noticia));
     }
 
-    public function test_restaurar_y_eliminar_definitivamente_es_solo_del_administrador(): void
-    {
-        $noticia = $this->noticia();
-        $admin = $this->usuario('administrador');
-
-        $this->assertTrue($admin->can('restore', $noticia));
-        $this->assertTrue($admin->can('forceDelete', $noticia));
-
-        foreach (['responsable_institucional', 'editor', 'auxiliar_academico'] as $rol) {
-            $usuario = $this->usuario($rol);
-            $this->assertFalse($usuario->can('restore', $noticia), $rol);
-            $this->assertFalse($usuario->can('forceDelete', $noticia), $rol);
-        }
-    }
 
     public function test_el_auxiliar_edita_lo_suyo_solo_si_es_borrador_o_devuelto(): void
     {

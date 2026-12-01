@@ -17,7 +17,7 @@ class DirectoryController extends Controller
         if ($vista === 'rectoria') {
             return view('directorio.index', [
                 'vista' => $vista,
-                'rectoria' => DirectoryRectoria::orderBy('id')->get(),
+                'rectoria' => DirectoryRectoria::arbol(),
             ]);
         }
 

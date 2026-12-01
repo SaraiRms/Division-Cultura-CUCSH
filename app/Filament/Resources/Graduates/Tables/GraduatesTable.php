@@ -7,7 +7,6 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 use Filament\Tables\Filters\SelectFilter;
 use App\Filament\Support\Eliminacion;
@@ -43,15 +42,13 @@ class GraduatesTable
             ])
             
             ->defaultSort('created_at', 'desc')
+            
             ->filters([
                 SelectFilter::make('status')
                     ->label('Estado')
                     ->options(Graduate::STATUS_LABELS),
-            ])
 
-            ->filters([
                 Eliminacion::filtroPapelera(Graduate::class),
-                TrashedFilter::make(),
             ])
 
             ->recordActions([

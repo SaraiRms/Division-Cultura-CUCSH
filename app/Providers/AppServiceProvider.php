@@ -32,9 +32,13 @@ class AppServiceProvider extends ServiceProvider
             ];
         });
 
-        Gate::before(function ($user, $ability) {
-            return $user->hasRole('administrador_tecnico') ? true : null;
-        });
+    Gate::before(function ($user, $ability) {
+        if (in_array($ability, ['forceDelete', 'forceDeleteAny'])) {
+            return false;
+        }
+
+        return $user->hasRole('administrador_tecnico') ? true : null;
+    });
 
         Table::configureUsing(function (Table $table): void {
             $table
