@@ -5,7 +5,6 @@ namespace App\Filament\Resources\Conversatorios\Tables;
 use App\Filament\Support\Eliminacion;
 use App\Models\Conversatorio;
 use Filament\Actions\BulkActionGroup;
-use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Support\Enums\FontWeight;
 use Filament\Tables\Columns\TextColumn;
@@ -57,7 +56,6 @@ class ConversatoriosTable
                 BulkActionGroup::make([
                     Eliminacion::eliminarVarios(),
                     RestoreBulkAction::make(),
-                    ForceDeleteBulkAction::make(),
                 ]),
             ]);
     }

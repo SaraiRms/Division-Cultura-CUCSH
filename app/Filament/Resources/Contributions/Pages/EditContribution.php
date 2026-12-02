@@ -25,7 +25,7 @@ class EditContribution extends EditRecord
                 ->url(fn () => route('aportaciones.pdf', $this->record))
                 ->openUrlInNewTab(),
 
-            Eliminacion::eliminar('la', 'aportación', 'title', papelera: false),
+            Eliminacion::eliminar('la', 'aportación', 'title'),
         ];
     }
 

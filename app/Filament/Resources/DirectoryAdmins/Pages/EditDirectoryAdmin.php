@@ -15,7 +15,6 @@ class EditDirectoryAdmin extends EditRecord
         return [
             Eliminacion::eliminar('el', 'maestro', 'full_name'),
             Eliminacion::restaurar(),
-            Eliminacion::eliminarDefinitivo(),
         ];
     }
 }

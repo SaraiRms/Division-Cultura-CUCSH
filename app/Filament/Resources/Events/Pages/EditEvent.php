@@ -15,7 +15,6 @@ class EditEvent extends EditRecord
         return [
         Eliminacion::eliminar('el', 'evento'),
         Eliminacion::restaurar(),
-        Eliminacion::eliminarDefinitivo(),
         ];
     }
 }

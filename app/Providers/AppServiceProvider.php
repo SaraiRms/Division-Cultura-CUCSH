@@ -32,13 +32,14 @@ class AppServiceProvider extends ServiceProvider
             ];
         });
 
-    Gate::before(function ($user, $ability) {
-        if (in_array($ability, ['forceDelete', 'forceDeleteAny'])) {
-            return false;
-        }
+        Gate::before(function ($user, $ability) {
+            // Nadie elimina definitivamente: lo borrado siempre se puede restaurar.
+            if (in_array($ability, ['forceDelete', 'forceDeleteAny'])) {
+                return false;
+            }
 
-        return $user->hasRole('administrador_tecnico') ? true : null;
-    });
+            return $user->hasRole('administrador_tecnico') ? true : null;
+        });
 
         Table::configureUsing(function (Table $table): void {
             $table

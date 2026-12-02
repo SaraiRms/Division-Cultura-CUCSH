@@ -40,7 +40,7 @@ class ContributionForm
                     ]),
 
                 Section::make('Publicación')
-                    ->description('Para publicar hacen falta un título y un banner.')
+                    ->description('Para publicar es necesario agregar un título y un banner.')
                     ->columns(2)
                     ->columnSpanFull()
                     ->schema([

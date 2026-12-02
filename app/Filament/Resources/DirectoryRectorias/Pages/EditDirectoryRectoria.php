@@ -15,7 +15,6 @@ class EditDirectoryRectoria extends EditRecord
         return [
             Eliminacion::eliminar('el', 'integrante de Rectoría', 'full_name'),
             Eliminacion::restaurar(),
-            Eliminacion::eliminarDefinitivo(),
         ];
     }
 }

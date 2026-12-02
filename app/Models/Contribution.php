@@ -4,10 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
 
 class Contribution extends Model
 {
+    use SoftDeletes;
+
     // author_type: 'alumno' o 'profesor'; se asigna según el botón desde donde se abrió el formulario.
     protected $fillable = [
         'author_type', 'contact_email', 'comentarios', 'pdf_path',
@@ -37,8 +40,9 @@ class Contribution extends Model
             }
         });
 
-        // Si se elimina una aportación, también se borra su PDF de la carpeta privada
-        static::deleting(function (Contribution $c) {
+        // El PDF solo se borra si el registro se borra para siempre (no pasa desde el panel).
+        // Con "Eliminar" normal el PDF se queda, para poder restaurar la aportación.
+        static::forceDeleted(function (Contribution $c) {
             Storage::disk('local')->delete($c->pdf_path);
         });
     }

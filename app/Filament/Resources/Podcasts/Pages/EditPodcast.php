@@ -15,7 +15,6 @@ class EditPodcast extends EditRecord
         return [
             Eliminacion::eliminar('el', 'episodio'),
             Eliminacion::restaurar(),
-            Eliminacion::eliminarDefinitivo(),
         ];
     }
 }

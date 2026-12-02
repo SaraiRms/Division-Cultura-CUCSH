@@ -15,7 +15,6 @@ class EditConversatorio extends EditRecord
         return [
         Eliminacion::eliminar('el', 'conversatorio'),
         Eliminacion::restaurar(),
-        Eliminacion::eliminarDefinitivo(),
         ];
     }
 }

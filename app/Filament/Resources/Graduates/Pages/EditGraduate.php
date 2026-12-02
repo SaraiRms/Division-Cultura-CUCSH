@@ -15,7 +15,6 @@ class EditGraduate extends EditRecord
         return [
         Eliminacion::eliminar('la', 'generación'),
         Eliminacion::restaurar(),
-        Eliminacion::eliminarDefinitivo(),
         ];
     }
 }

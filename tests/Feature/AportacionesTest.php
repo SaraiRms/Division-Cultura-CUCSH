@@ -160,4 +160,28 @@ class AportacionesTest extends TestCase
         (new AportacionPublicada($aportacion))->assertSeeInHtml('Mi ensayo');
     }
     
+
+    public function test_eliminar_una_aportacion_la_manda_a_la_papelera_y_conserva_el_pdf(): void
+    {
+        Storage::disk('local')->put('aportaciones/prueba.pdf', 'contenido');
+
+        $aportacion = Contribution::create([
+            'author_type'   => 'alumno',
+            'contact_email' => 'alumno@ejemplo.com',
+            'pdf_path'      => 'aportaciones/prueba.pdf',
+            'title'         => 'Prueba',
+            'status'        => 'in_review',
+        ]);
+
+        $aportacion->delete();
+
+        $this->assertSoftDeleted($aportacion);
+        Storage::disk('local')->assertExists('aportaciones/prueba.pdf');
+        $this->assertSame(0, Contribution::count());
+
+        $aportacion->restore();
+
+        $this->assertNotSoftDeleted($aportacion);
+        $this->assertSame(1, Contribution::count());
+    }
 }

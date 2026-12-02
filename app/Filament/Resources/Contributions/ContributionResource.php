@@ -6,7 +6,9 @@ use App\Filament\Resources\Contributions\Pages\EditContribution;
 use App\Filament\Resources\Contributions\Pages\ListContributions;
 use App\Filament\Resources\Contributions\Schemas\ContributionForm;
 use App\Filament\Resources\Contributions\Tables\ContributionsTable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Contracts\Support\Htmlable;
 use App\Models\Contribution;
 use BackedEnum;
@@ -27,7 +29,7 @@ class ContributionResource extends Resource
     protected static ?int $navigationSort = 1;
     protected static ?string $model = Contribution::class;
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
-
+    protected static ?string $recordTitleAttribute = 'title';
 
     // No se pueden crear desde el panel
     public static function canCreate(): bool
@@ -65,6 +67,13 @@ class ContributionResource extends Resource
         return [
             //
         ];
+    }
+
+    // Para poder abrir también lo que está en la papelera
+    public static function getRecordRouteBindingEloquentQuery(): Builder
+    {
+        return parent::getRecordRouteBindingEloquentQuery()
+            ->withoutGlobalScopes([SoftDeletingScope::class]);
     }
 
     public static function getPages(): array

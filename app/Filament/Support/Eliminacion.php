@@ -4,7 +4,6 @@ namespace App\Filament\Support;
 
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\RestoreAction;
 use Filament\Tables\Filters\TrashedFilter;
 use Illuminate\Database\Eloquent\Model;
@@ -39,7 +38,7 @@ class Eliminacion
             ->failureNotificationTitle('No se pudo eliminar: tiene datos ligados o es el último administrador.');
     }
 
-        // El menú de tres puntos de cada fila: Ver, Editar y las acciones de eliminar.
+    // El menú de tres puntos de cada fila: Ver, Editar y las acciones de eliminar.
     // $antes: acciones propias del recurso que van arriba de las demás.
     public static function grupo(string $articulo, string $nombre, string $campo = 'title', bool $papelera = true, array $antes = []): ActionGroup
     {
@@ -52,7 +51,6 @@ class Eliminacion
 
         if ($papelera) {
             $acciones[] = self::restaurar();
-            $acciones[] = self::eliminarDefinitivo();
         }
 
         return ActionGroup::make($acciones);
@@ -73,15 +71,6 @@ class Eliminacion
             ->label('Restaurar')
             ->modalHeading('Restaurar elemento')
             ->modalDescription('Volverá a la lista con el estado que tenía antes de eliminarse.');
-    }
-
-    public static function eliminarDefinitivo(): ForceDeleteAction
-    {
-        return ForceDeleteAction::make()
-            ->label('Eliminar definitivamente')
-            ->modalHeading('Eliminar definitivamente')
-            ->modalDescription('Esta acción NO se puede deshacer. Se borrará para siempre.')
-            ->modalSubmitActionLabel('Sí, eliminar para siempre');
     }
 
     // Filtro "Papelera": solo lo ve quien puede restaurar (el administrador).

@@ -33,7 +33,7 @@ class ContributionPolicy
         return $user->can('revisar_contenido') && $contribution->status !== 'published';
     }
 
-    // Borrar una aportación es definitivo: va con el permiso de la papelera.
+    // Eliminar manda la aportación a la papelera: va con el permiso de la papelera.
     public function delete(User $user, Contribution $contribution): bool
     {
         return $user->can('gestionar_papelera');
@@ -44,7 +44,7 @@ class ContributionPolicy
         return $user->can('gestionar_papelera');
     }
 
-    // Restaurar: con el permiso gestionar_papelera. Eliminar definitivamente: solo el técnico (lo resuelve Gate::before).
+    // Restaurar: con el permiso gestionar_papelera. Nadie elimina definitivamente (lo bloquea Gate::before en AppServiceProvider).
     public function restore(User $user, Contribution $contribution): bool { return $user->can('gestionar_papelera'); }
     public function restoreAny(User $user): bool { return $user->can('gestionar_papelera'); }
     public function forceDelete(User $user, Contribution $contribution): bool { return false; }

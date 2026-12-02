@@ -16,7 +16,6 @@ use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Filament\Forms\Components\Textarea;
 use App\Filament\Support\Eliminacion;
-use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 
 class NewsTable
@@ -116,7 +115,6 @@ class NewsTable
                 BulkActionGroup::make([
                     Eliminacion::eliminarVarios(),
                     RestoreBulkAction::make(),
-                    ForceDeleteBulkAction::make(),
                 ]),
             ]);
     }

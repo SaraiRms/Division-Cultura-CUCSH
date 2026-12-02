@@ -22,7 +22,7 @@ abstract class PermisoPolicy
     public function delete(User $user, Model $model): bool { return $this->puede($user); }
     public function deleteAny(User $user): bool { return $this->puede($user); }
 
-    // Restaurar: con el permiso gestionar_papelera. Eliminar definitivamente: solo el técnico (lo resuelve Gate::before).
+    // Restaurar: con el permiso gestionar_papelera. Nadie elimina definitivamente (lo bloquea Gate::before en AppServiceProvider).
     public function restore(User $user, Model $model): bool { return $user->can('gestionar_papelera'); }
     public function restoreAny(User $user): bool { return $user->can('gestionar_papelera'); }
     public function forceDelete(User $user, Model $model): bool { return false; }

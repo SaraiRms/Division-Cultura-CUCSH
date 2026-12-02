@@ -4,7 +4,6 @@ namespace App\Filament\Resources\Podcasts\Tables;
 
 use App\Models\Podcast;
 use Filament\Actions\BulkActionGroup;
-use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -55,7 +54,6 @@ class PodcastsTable
                 BulkActionGroup::make([
                     Eliminacion::eliminarVarios(),
                     RestoreBulkAction::make(),
-                    ForceDeleteBulkAction::make(),
                 ]),
 
             ]);

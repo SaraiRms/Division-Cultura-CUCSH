@@ -7,13 +7,14 @@ use App\Models\Contribution;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Support\Enums\FontWeight;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 
 class ContributionsTable
 {
@@ -29,7 +30,7 @@ class ContributionsTable
                     ->color(fn (string $state) => $state === 'alumno' ? 'info' : 'primary'),
 
                 TextColumn::make('title')
-                    ->label('Aportación')
+                    ->label('Participación')
                     ->weight(FontWeight::Medium)
                     ->tooltip(fn ($record) => $record->title)
                     ->description(fn ($record) => $record->contact_email)
@@ -70,30 +71,33 @@ class ContributionsTable
                 SelectFilter::make('author_type')
                     ->label('Tipo')
                     ->options(Contribution::TYPE_LABELS),
+
+                Eliminacion::filtroPapelera(Contribution::class),
             ])
 
             ->recordActions([
                 ActionGroup::make([
                     EditAction::make()
                         ->label('Revisar')
-                        ->icon(Heroicon::OutlinedClipboardDocumentCheck),
+                        ->icon(Heroicon::OutlinedClipboardDocumentCheck)
+                        ->hidden(fn (Model $record) => $record->trashed()),
 
                     Action::make('ver_pdf')
                         ->label('Ver PDF')
                         ->icon(Heroicon::OutlinedDocumentText)
                         ->url(fn (Contribution $record) => route('aportaciones.pdf', $record))
-                        ->openUrlInNewTab(),
+                        ->openUrlInNewTab()
+                        ->hidden(fn (Model $record) => $record->trashed()),
 
-                    Eliminacion::eliminar('la', 'aportación', 'title', papelera: false),
+                    Eliminacion::eliminar('la', 'aportación', 'title'),
+                    Eliminacion::restaurar(),
                 ]),
             ])
-            
+
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make()
-                        ->modalHeading('Eliminar las aportaciones seleccionadas')
-                        ->modalDescription('Se borrarán DEFINITIVAMENTE, junto con sus PDF. No se podrá recuperar.')
-                        ->modalSubmitActionLabel('Sí, eliminar'),
+                    Eliminacion::eliminarVarios(),
+                    RestoreBulkAction::make(),
                 ]),
             ]);
     }

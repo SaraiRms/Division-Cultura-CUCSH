@@ -4,7 +4,6 @@ namespace App\Filament\Resources\Graduates\Tables;
 
 use App\Models\Graduate;
 use Filament\Actions\BulkActionGroup;
-use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -59,7 +58,6 @@ class GraduatesTable
                 BulkActionGroup::make([
                     Eliminacion::eliminarVarios(),
                     RestoreBulkAction::make(),
-                    ForceDeleteBulkAction::make(),
                 ]),
             ]);
     }

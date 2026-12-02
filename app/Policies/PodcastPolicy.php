@@ -30,7 +30,7 @@ class PodcastPolicy
         return $user->can('eliminar_contenido_publicado');
     }
 
-    // Restaurar: con el permiso gestionar_papelera. Eliminar definitivamente: solo el técnico (lo resuelve Gate::before).
+    // Restaurar: con el permiso gestionar_papelera. Nadie elimina definitivamente (lo bloquea Gate::before en AppServiceProvider).
     public function restore(User $user, Podcast $podcast): bool { return $user->can('gestionar_papelera'); }
     public function restoreAny(User $user): bool { return $user->can('gestionar_papelera'); }
     public function forceDelete(User $user, Podcast $podcast): bool { return false; }

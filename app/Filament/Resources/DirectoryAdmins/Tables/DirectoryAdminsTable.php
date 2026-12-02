@@ -4,7 +4,6 @@ namespace App\Filament\Resources\DirectoryAdmins\Tables;
 
 use App\Models\DirectoryAdmin;
 use Filament\Actions\BulkActionGroup;
-use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Support\Enums\FontWeight;
 use Filament\Tables\Columns\TextColumn;
@@ -75,7 +74,6 @@ class DirectoryAdminsTable
                 BulkActionGroup::make([
                     Eliminacion::eliminarVarios(),
                     RestoreBulkAction::make(),
-                    ForceDeleteBulkAction::make(),
                 ]),
             ]);
     }

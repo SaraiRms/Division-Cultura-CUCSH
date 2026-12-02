@@ -15,7 +15,6 @@ class EditNews extends EditRecord
         return [
             Eliminacion::eliminar('la', 'noticia'),
             Eliminacion::restaurar(),
-            Eliminacion::eliminarDefinitivo(),
         ];
     }
 }
