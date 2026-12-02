@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LegalController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\DepartmentController;
@@ -44,6 +45,7 @@ Route::get('/archivos-privados/aportaciones/{contribution}', [ContributionContro
     ->name('aportaciones.pdf');
 Route::get('/egresados', [GraduateController::class, 'index'])->name('egresados.index');
 
-Route::view('/aviso-de-privacidad', 'legal.privacidad')->name('legal.privacidad');
+Route::get('/aviso-de-privacidad', [LegalController::class, 'privacidad'])->name('legal.privacidad');
+Route::get('/aviso-de-privacidad/pdf', [LegalController::class, 'privacidadPdf'])->name('legal.privacidad.pdf');
 Route::view('/terminos-y-condiciones', 'legal.terminos')->name('legal.terminos');
 Route::view('/contacto', 'legal.contacto')->name('legal.contacto');

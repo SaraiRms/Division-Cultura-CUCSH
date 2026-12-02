@@ -16,19 +16,20 @@
     </p>
     <br>
     <h2 class="text-xl">Aviso de privacidad integral</h2>
-    <p class="mt-3 text-justify">La Universidad de Guadalajara, por conducto de las instancias universitarias competentes y en el ámbito de
+    <p class="mt-3 text-justify">
+        La Universidad de Guadalajara, por conducto de las instancias universitarias competentes y en el ámbito de
         sus atribuciones, es responsable del tratamiento de los datos personales que se recaben mediante el sitio
         web de la División de Estudios de la Cultura del Centro Universitario de Ciencias Sociales y Humanidades
         (CUCSH). Este aviso informa sobre las finalidades y condiciones del tratamiento. La identificación formal del
         sujeto obligado, domicilio y unidad de transparencia deberá validarse con la instancia institucional competente
-        antes de publicar este documento.</p>
+        antes de publicar este documento.
+    </p>
     <br>
-
     <div class="flex items-start gap-3 text-sm text-marino">
-        <span>Conocer más sobre </span>
+        <span>Leer más sobre el  </span>
             <a href="{{ route('legal.privacidad') }}" target="_blank" rel="noopener"
-               class="text-vino underline">Términos y Condiciones</a>.
-    </div>
+               class="text-vino underline">Aviso de privacidad integral.</a>
+     </div>
 
 
     <form method="POST" action="{{ route('integracion.store', $tipo) }}" enctype="multipart/form-data"
@@ -84,7 +85,7 @@
                 <input type="checkbox" name="acepto" value="1" required @checked(old('acepto')) class="mt-1">
                 <span>
                     He leído y acepto el
-                    <a href="{{ route('legal.privacidad') }}" target="_blank" rel="noopener"
+                    <a href="https://transparencia.udg.mx/aviso-confidencialidad-integral" target="_blank" rel="noopener"
                        class="text-vino underline">aviso de privacidad</a>.
                 </span>
             </label>
