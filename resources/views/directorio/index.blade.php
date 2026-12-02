@@ -21,10 +21,10 @@
     <div class="flex gap-6 border-b border-neutral-200 text-lg">
         <a href="{{ route('directorio.index') }}"
            class="-mb-px border-b-2 pb-2 {{ $vista === 'maestros' ? 'border-vino text-vino' : 'border-transparent text-neutral-500 hover:text-vino' }}">
-            Administrativos
+            División
         </a>
-        <a href="{{ route('directorio.index', ['vista' => 'rectoria']) }}"
-           class="-mb-px border-b-2 pb-2 {{ $vista === 'rectoria' ? 'border-vino text-vino' : 'border-transparent text-neutral-500 hover:text-vino' }}">
+        <a href="https://www.cucsh.udg.mx/directorio/rectoria"
+              class="-mb-px border-b-2 border-transparent pb-2 text-neutral-500 hover:text-vino">
             Rectoría
         </a>
     </div>
@@ -32,9 +32,7 @@
 
 
     @if ($vista === 'maestros')
-
         {{-- ========== MAESTROS ========== --}}
-
         {{-- Filtro por departamento --}}
         <div class="mt-6 flex flex-wrap gap-2">
             <a href="{{ route('directorio.index') }}"
@@ -48,7 +46,6 @@
                 </a>
             @endforeach
         </div>
-
         {{-- Título del departamento y conteo --}}
         <div class="mt-8 flex items-baseline justify-between gap-4">
             <h2 class="flex items-center gap-3 text-2xl text-vino">

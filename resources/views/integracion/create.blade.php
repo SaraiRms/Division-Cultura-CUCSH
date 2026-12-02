@@ -78,7 +78,7 @@
 
 
 
-        /////////////////////////////////
+
         <div>
             <label class="flex items-start gap-3 text-sm text-marino">
                 <input type="checkbox" name="acepto" value="1" required @checked(old('acepto')) class="mt-1">

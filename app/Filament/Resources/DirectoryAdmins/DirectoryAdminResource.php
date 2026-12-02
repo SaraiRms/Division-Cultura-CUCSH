@@ -24,9 +24,9 @@ class DirectoryAdminResource extends Resource
     protected static ?string $model = DirectoryAdmin::class;
     protected static ?string $modelLabel = 'Académico';
     protected static ?string $pluralModelLabel = 'Académicos';
-    protected static ?string $navigationLabel = 'Académicos';
+    protected static ?string $navigationLabel = 'Directorio División';
     protected static string|UnitEnum|null $navigationGroup = 'Institucional';
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 2;
 
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUserGroup;

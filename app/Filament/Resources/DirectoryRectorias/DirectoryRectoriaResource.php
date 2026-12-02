@@ -24,7 +24,7 @@ class DirectoryRectoriaResource extends Resource
     protected static ?string $model = DirectoryRectoria::class;
     protected static ?string $modelLabel = 'Directorio';
     protected static ?string $pluralModelLabel = 'Directorio';
-    protected static ?string $navigationLabel = 'Directorio';
+    protected static ?string $navigationLabel = 'Directorio Rectoría';
     protected static string|UnitEnum|null $navigationGroup = 'Institucional';
     protected static ?int $navigationSort = 3;
 
