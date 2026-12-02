@@ -8,6 +8,7 @@ use App\Models\Event;
 use App\Models\News;
 use App\Models\Podcast;
 use Illuminate\Http\Request;
+use function Laravel\Prompts\search;
 
 class SearchController extends Controller
 {
@@ -23,8 +24,8 @@ class SearchController extends Controller
         $t = '%' . addcslashes($q, '%_\\') . '%';
 
         $grupos = collect([
-            'Noticias' => News::published()->search($q)->latest('published_at')->limit(10)->get()
-                ->map(fn ($n) => [
+            'Noticias' => News::published()->search($q)->latest('published_at')->paginate(10, ['*'], 'pagina_noticias')->withQueryString()
+                ->through(fn ($n) => [
                     'titulo'  => $n->title,
                     'detalle' => str($n->summary)->limit(140),
                     'url'     => route('noticias.show', $n),
@@ -32,8 +33,8 @@ class SearchController extends Controller
 
             'Eventos' => Event::published()
                 ->where(fn ($w) => $w->where('title', 'like', $t)->orWhere('description', 'like', $t)->orWhere('location', 'like', $t))
-                ->orderByDesc('starts_at')->limit(10)->get()
-                ->map(fn ($e) => [
+                ->orderByDesc('starts_at')->paginate(10, ['*'], 'pagina_eventos')->withQueryString()
+                ->through(fn ($e) => [
                     'titulo'  => $e->title,
                     'detalle' => $e->starts_at->translatedFormat('j \d\e F, Y') . ($e->location ? ' · ' . $e->location : ''),
                     'url'     => route('eventos.show', $e),
@@ -41,8 +42,8 @@ class SearchController extends Controller
 
             'Conversatorios' => Conversatorio::query()
                 ->where(fn ($w) => $w->where('title', 'like', $t)->orWhere('speaker', 'like', $t)->orWhere('description', 'like', $t))
-                ->orderByDesc('scheduled_at')->limit(10)->get()
-                ->map(fn ($c) => [
+                ->orderByDesc('scheduled_at')->paginate(10, ['*'], 'pagina_conversatorios')->withQueryString()
+                ->through(fn ($c) => [
                     'titulo'  => $c->title,
                     'detalle' => $c->speaker ? 'Invitado(a): ' . $c->speaker : '',
                     'url'     => route('conversatorios.index'),
@@ -50,8 +51,8 @@ class SearchController extends Controller
 
             'Podcast' => Podcast::published()
                 ->where(fn ($w) => $w->where('title', 'like', $t)->orWhere('description', 'like', $t))
-                ->latest('published_at')->limit(10)->get()
-                ->map(fn ($p) => [
+                ->latest('published_at')->paginate(10, ['*'], 'pagina_podcast')->withQueryString()
+                ->through(fn ($p) => [
                     'titulo'  => $p->title,
                     'detalle' => str(strip_tags((string) $p->description))->limit(140),
                     'url'     => route('podcast.index'),
@@ -59,8 +60,8 @@ class SearchController extends Controller
 
             'Directorio' => DirectoryAdmin::query()
                 ->where(fn ($w) => $w->where('full_name', 'like', $t)->orWhere('cargo', 'like', $t)->orWhere('area_conocimiento', 'like', $t))
-                ->orderBy('jerarquia')->orderBy('full_name')->limit(10)->get()
-                ->map(fn ($d) => [
+                ->orderBy('jerarquia')->orderBy('full_name')->paginate(10, ['*'], 'pagina_directorio')->withQueryString()
+                ->through(fn ($d) => [
                     'titulo'  => $d->full_name,
                     'detalle' => $d->cargo,
                     'url'     => route('directorio.index'),

@@ -40,6 +40,11 @@
                 @endforeach
             </ul>
         </div>
+        <div class="mt-10  border-neutral-200">
+             @if ($items instanceof \Illuminate\Contracts\Pagination\Paginator)
+                {{ $items->links() }}
+            @endif
+        </div>
     @endforeach
 </section>
 @endsection
