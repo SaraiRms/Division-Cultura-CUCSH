@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Mail\NuevaAportacion;
+use App\Mail\AportacionRecibida;
 use App\Models\Contribution;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -92,7 +93,12 @@ class ContributionController extends Controller
                 report($e);
             }
         }
-
+        // Confirmar a quien participó
+        try {
+            Mail::to($aportacion->contact_email)->send(new AportacionRecibida($aportacion));
+        } catch (\Throwable $e) {
+            report($e);
+        }
         return redirect()->route('integracion.index', $tipo)->with('enviado', true);
     }
 

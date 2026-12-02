@@ -23,8 +23,8 @@
            class="-mb-px border-b-2 pb-2 {{ $vista === 'maestros' ? 'border-vino text-vino' : 'border-transparent text-neutral-500 hover:text-vino' }}">
             División
         </a>
-        <a href="https://www.cucsh.udg.mx/directorio/rectoria"
-              class="-mb-px border-b-2 border-transparent pb-2 text-neutral-500 hover:text-vino">
+        <a href="https://www.cucsh.udg.mx/directorio/rectoria" target="_blank" rel="noopener noreferrer"
+        class="-mb-px flex items-center gap-1 border-b-2 border-transparent pb-2 text-neutral-500 hover:text-vino">
             Rectoría
         </a>
     </div>
@@ -69,7 +69,6 @@
                         return limpiar(nombre).includes(limpiar(this.busqueda));
                     }
                 }">
-
                 {{-- ===== LISTA ===== --}}
                 <div>
                     <div class="relative">
@@ -114,55 +113,6 @@
                 </div>
             </div>
         @endif
-
-    @else
-
-
-        {{-- ========== RECTORÍA ========== --}}
-        <div class="mt-8 divide-y divide-neutral-200">
-            @forelse ($rectoria as $r)
-                <article class="flex gap-5 py-6">
-                    <x-foto-persona :path="$r->photo_path" :nombre="$r->full_name" clase="h-36 w-28 rounded-sm" />
-
-                    <div class="min-w-0">
-                        <h2 class="text-sm font-semibold uppercase tracking-wide">
-                            @foreach ($r->ruta as $parte)
-                                <span @class(['text-marino/60' => ! $loop->last, 'text-vino' => $loop->last])>{{ $parte }}</span>
-                                @if (! $loop->last)
-                                    <span class="text-marino/40">»</span>
-                                @endif
-                            @endforeach
-                        </h2>
-
-                        <p class="mt-1 text-lg text-marino">{{ $r->full_name }}</p>
-
-                        <dl class="mt-2 space-y-1 text-sm text-neutral-700">
-                            @if ($r->cargo)
-                                <div><dt class="inline font-semibold">Puesto:</dt> <dd class="inline">{{ $r->cargo }}</dd></div>
-                            @endif
-                            @if ($r->address)
-                                <div><dt class="inline font-semibold">Dirección:</dt> <dd class="inline">{{ $r->address }}</dd></div>
-                            @endif
-                            @if ($r->phone || $r->phone_ext)
-                                <div>
-                                    <dt class="inline font-semibold">Teléfono:</dt>
-                                    <dd class="inline">{{ $r->phone }}@if ($r->phone_ext) Ext. {{ $r->phone_ext }}@endif</dd>
-                                </div>
-                            @endif
-                            @if ($r->email)
-                                <div>
-                                    <dt class="inline font-semibold">Correo:</dt>
-                                    <dd class="inline"><a href="mailto:{{ $r->email }}" class="text-vino underline-offset-2 hover:underline">{{ $r->email }}</a></dd>
-                                </div>
-                            @endif
-                        </dl>
-                    </div>
-                </article>
-            @empty
-                <p class="py-6 text-neutral-500">Aún no hay personas registradas.</p>
-            @endforelse
-        </div>
-
     @endif
 </section>
 @endsection

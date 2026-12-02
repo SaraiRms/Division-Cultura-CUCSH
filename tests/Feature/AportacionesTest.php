@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Mail\NuevaAportacion;
+use App\Mail\AportacionRecibida;
 use App\Models\Contribution;
 use App\Models\User;
 use Database\Seeders\RolesSeeder;
@@ -183,5 +184,26 @@ class AportacionesTest extends TestCase
 
         $this->assertNotSoftDeleted($aportacion);
         $this->assertSame(1, Contribution::count());
+    }
+
+    public function test_se_confirma_por_correo_a_quien_envia_su_participacion(): void
+    {
+        $this->post('/integracion/profesores/participar', $this->datos(['contact_email' => 'profesor@gmail.com']))
+            ->assertSessionHas('enviado');
+
+        Mail::assertSent(AportacionRecibida::class, fn ($correo) => $correo->hasTo('profesor@gmail.com'));
+    }
+
+    public function test_el_correo_de_recibido_lleva_el_titulo(): void
+    {
+        $aportacion = Contribution::create([
+            'author_type'   => 'alumno',
+            'contact_email' => 'persona@example.test',
+            'pdf_path'      => 'aportaciones/x.pdf',
+            'title'         => 'Mi texto',
+            'status'        => 'in_review',
+        ]);
+
+        (new AportacionRecibida($aportacion))->assertSeeInHtml('Mi texto');
     }
 }

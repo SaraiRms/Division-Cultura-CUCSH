@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Department;
 use App\Models\DirectoryAdmin;
-use App\Models\DirectoryRectoria;
 use Illuminate\Http\Request;
 
 class DirectoryController extends Controller
@@ -12,14 +11,7 @@ class DirectoryController extends Controller
 
     public function index(Request $request)
     {
-        $vista = $request->query('vista') === 'rectoria' ? 'rectoria' : 'maestros';
-
-        if ($vista === 'rectoria') {
-            return view('directorio.index', [
-                'vista' => $vista,
-                'rectoria' => DirectoryRectoria::arbol(),
-            ]);
-        }
+        $vista = 'maestros';
 
         $departamentoId = $request->integer('departamento');   // 0 si no viene
 
@@ -43,5 +35,4 @@ class DirectoryController extends Controller
             'departamentoActual' => $departamentos->firstWhere('id', $departamentoId),
         ]);
     }
-
 }   
