@@ -20,7 +20,7 @@ class Conversatorio extends Model
         'finished' => 'Finalizado',
     ];
 
-    protected $fillable = ['title', 'speaker', 'description', 'scheduled_at', 'stream_url', 'status', 'created_by'];
+    protected $fillable = ['title', 'speaker', 'description', 'scheduled_at', 'duration_minutes', 'stream_url', 'status', 'created_by'];
 
     protected function casts(): array
     {
@@ -40,6 +40,25 @@ class Conversatorio extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    // Cambia el estado según la fecha, la hora y la duración (sin consultar nada externo):
+    //   Programado -> En vivo     cuando llega la hora (y ya tiene enlace de transmisión)
+    //   En vivo    -> Finalizado  cuando se cumple la duración
+    // Solo avanza, nunca retrocede: un "Finalizado" puesto a mano se respeta.
+    // Se llama al abrir las páginas públicas y la lista del panel, así que no hace falta cron.
+    public static function actualizarEstados(): void
+    {
+        $ahora = now()->toDateTimeString();
+
+        static::where('status', 'scheduled')
+            ->whereNotNull('stream_url')
+            ->where('scheduled_at', '<=', $ahora)
+            ->update(['status' => 'live']);
+
+        static::where('status', 'live')
+            ->whereRaw('DATE_ADD(scheduled_at, INTERVAL duration_minutes MINUTE) <= ?', [$ahora])
+            ->update(['status' => 'finished']);
     }
 
     // El conversatorio grande: el que está en vivo; si no hay, el próximo programado.

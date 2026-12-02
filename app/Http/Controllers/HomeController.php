@@ -12,6 +12,8 @@ class HomeController extends Controller
 
 public function index()
 {
+    Conversatorio::actualizarEstados();
+
     return view('home', [
         'eventosHero' => Event::hero()->get(),
         'destacadas'  => News::hero()->get(),

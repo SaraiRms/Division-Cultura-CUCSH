@@ -8,6 +8,8 @@ class ConversatorioController extends Controller
 {
     public function index()
     {
+        Conversatorio::actualizarEstados();
+
         // El grande: el que está en vivo o el próximo programado.
         // Si no hay ninguno, el último que ya terminó.
         $principal = Conversatorio::featured() ?? Conversatorio::latestFinished(1)->first();

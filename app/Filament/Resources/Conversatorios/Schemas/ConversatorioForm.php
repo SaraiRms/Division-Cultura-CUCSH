@@ -41,6 +41,20 @@ class ConversatorioForm
                             ->displayFormat('d/m/Y H:i')
                             ->required(),
 
+                        Select::make('duration_minutes')
+                            ->label('Duración estimada')
+                            ->options([
+                                60  => '1 hora',
+                                90  => '1 hora 30 minutos',
+                                120 => '2 horas',
+                                150 => '2 horas 30 minutos',
+                                180 => '3 horas',
+                                240 => '4 horas',
+                            ])
+                            ->default(120)
+                            ->required()
+                            ->helperText('Pasado este tiempo desde la hora de inicio, el conversatorio pasa solo a Finalizado. Si dura más, elige un tiempo más largo.'),
+
                         TextInput::make('stream_url')
                             ->label('Enlace de la transmisión (YouTube)')
                             ->url()
@@ -54,7 +68,7 @@ class ConversatorioForm
                             ->options(Conversatorio::STATUS_LABELS)
                             ->default('scheduled')
                             ->required()
-                            ->helperText('"En vivo" se muestra en grande en la página. "Finalizado" pasa a Conversatorios anteriores.'),
+                            ->helperText('Cambia solo con la fecha, la hora y la duración (con enlace de transmisión puesto). Solo cámbialo a mano si quieres adelantarlo.'),
 
                         Textarea::make('description')
                             ->label('Descripción')

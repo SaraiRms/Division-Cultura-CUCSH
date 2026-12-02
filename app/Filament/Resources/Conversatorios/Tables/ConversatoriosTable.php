@@ -16,6 +16,12 @@ class ConversatoriosTable
     public static function configure(Table $table): Table
     {
         return $table
+            // Al abrir la lista, los estados se ponen al día según la hora
+            ->modifyQueryUsing(function ($query) {
+                Conversatorio::actualizarEstados();
+
+                return $query;
+            })
             ->columns([
                 TextColumn::make('title')
                     ->label('Título')
