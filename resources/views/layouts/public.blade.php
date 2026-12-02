@@ -33,7 +33,7 @@
             <a href="{{ url('/') }}" aria-label="CUCSH Cultura — Inicio" 
                 class="flex min-w-0 items-center gap-2 rounded-br-3xl bg-crema px-2 py-4 sm:gap-4 sm:px-6
                 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-marino">
-                <img src="{{ asset('images/cucsh_dual.svg') }}" alt="CUCSH" class="h-7 w-auto min-w-0 object-contain sm:h-10">
+                <img src="{{ asset('images/logotipo_CUCSH.png') }}" alt="CUCSH" class="h-7 w-auto min-w-0 object-contain sm:h-10">
                 <span aria-hidden="true" class="h-7 w-px shrink-0 bg-marino/20 sm:h-8"></span>
                 <img src="{{ asset('images/Logo_Div_Cultura.svg') }}" alt="{{ config('site.nombre') }}" class="h-7 w-auto min-w-0 object-contain object-left sm:h-10">
             </a>
